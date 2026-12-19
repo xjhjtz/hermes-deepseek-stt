@@ -1,0 +1,14 @@
+name: deepseek-stt
+label: DeepSeek STT
+kind: backend
+version: 0.1.0
+author: xjhjtz
+license: MIT
+homepage: https://github.com/xjhjtz/hermes-deepseek-stt
+description: "DeepSeek Speech-to-Text as a Hermes voice provider (stt.provider: deepseek), so voice messages, dictation and the desktop voice chat transcribe through api.deepseek.com/v1/tools/asr. Any ffmpeg-readable audio is converted locally to 16 kHz mono 16-bit PCM WAV and split into 110-second parts; each part is sent to DeepSeek and the transcripts are joined. The language is detected from the audio (no language parameter). Requires ffmpeg on PATH and DEEPSEEK_API_KEY; billed by DeepSeek at 0.78 CNY per hour of audio (0.39 CNY at the current limited-time price, per second)."
+requires_hermes: ">=0.22.0"
+requires_env:
+  - name: DEEPSEEK_API_KEY
+    description: "DeepSeek API key for Speech-to-Text (billed per hour of audio recognised)."
+    url: https://platform.deepseek.com/api_keys
+    secret: true
